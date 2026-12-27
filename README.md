@@ -6,6 +6,8 @@
 
 **Your year of commits, made by hand.** A contribution graph is a grid, and so are knitting, tiling, cross-stitch and weaving. commitfolk redraws your graph in 14 craft traditions from around the world, as animated SVGs for your GitHub profile.
 
+**[Try it with your own name →](https://adabana-saki.github.io/commitfolk/)** No install, no sign-in.
+
 [English](README.md) · [日本語](README.ja.md) · [繁體中文](README.zh-TW.md)
 
 - The plain green squares are worked over week by week, and the tool rests on today's square, because a year is never finished.
@@ -14,6 +16,8 @@
 
 ## Put it on your profile
 
+The [try-it page](https://adabana-saki.github.io/commitfolk/) writes both of these for you. By hand:
+
 1. In your profile repository (`your-name/your-name`), add `.github/workflows/commitfolk.yml`:
 
 ```yaml
@@ -21,7 +25,7 @@ name: commitfolk
 on:
   schedule: [{ cron: "17 3 * * *" }]
   workflow_dispatch:
-  push: { branches: [main] }
+  push: { paths: [.github/workflows/commitfolk.yml] }
 permissions:
   contents: write
 jobs:
@@ -164,13 +168,15 @@ To draw on your own machine (Node 20 or newer, nothing to install):
 GITHUB_TOKEN=... node src/cli.mjs --user YOU --craft kolam,zellige
 ```
 
+If commitfolk made you smile, a ⭐ helps other people find it.
+
 ## Is your craft missing?
 
-It should come from someone who knows it. A craft is one small file in [`src/crafts`](src/crafts): colours, a border, and what a quiet and a busy day look like in a 17 × 17 square. [CONTRIBUTING.md](CONTRIBUTING.md) shows how, and you can also [describe it in an issue](../../issues/new) without writing code.
+It should come from someone who knows it. A craft is one small file in [`src/crafts`](src/crafts): colours, a border, and what a quiet and a busy day look like in a 17 × 17 square. [CONTRIBUTING.md](CONTRIBUTING.md) shows how, and you can also [describe it in an issue](../../issues/new/choose) without writing code.
 
 ## About the traditions
 
-A country is not a craft, and none of these stands for everyone who lives there. The place under each name says where the tradition is rooted. The pictures are new drawings in the manner of each craft, not copies of a maker's work, and they leave out designs that carry a family's, clan's or community's own meaning. Kente is missing for that reason: its named patterns should be added by people who weave it, if they want it here. If something is wrong or out of place, please [say so](../../issues/new).
+A country is not a craft, and none of these stands for everyone who lives there. The place under each name says where the tradition is rooted. The pictures are new drawings in the manner of each craft, not copies of a maker's work, and they leave out designs that carry a family's, clan's or community's own meaning. Kente is missing for that reason: its named patterns should be added by people who weave it, if they want it here. If something is wrong or out of place, please [say so](../../issues/new/choose).
 
 ## License
 

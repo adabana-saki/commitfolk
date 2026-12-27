@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { toGrid, CRAFTS, header, divider } from '../src/render.mjs';
-import { kit, plan } from '../src/cli.mjs';
+import { kit, plan } from '../src/kit.mjs';
 import { sampleYear } from '../scripts/gallery.mjs';
 
 const year = (f, len = 365, start = '2026-01-01') => Array.from({ length: len }, (_, i) => ({ date: new Date(Date.parse(start) + i * 864e5).toISOString().slice(0, 10), count: f(i) }));

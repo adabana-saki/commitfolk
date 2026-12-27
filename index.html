@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>commitfolk: your year of commits, made by hand</title>
+<meta name="description" content="Type your GitHub name and see your contribution graph knitted, tiled, stitched and woven in 14 craft traditions from around the world. Free and open source.">
+<link rel="canonical" href="https://adabana-saki.github.io/commitfolk/">
+<meta property="og:title" content="Your year of commits, made by hand">
+<meta property="og:description" content="Type your GitHub name and see your contribution graph in 14 craft traditions from around the world.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://adabana-saki.github.io/commitfolk/">
+<meta property="og:image" content="https://adabana-saki.github.io/commitfolk/site/social.png">
+<meta property="og:image:alt" content="A contribution graph shared between nine crafts: knitting, tiles, kolam, paper cutting, sashiko, mosaic, cross-stitch, ironwork and quilting">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="site/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site/style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="mark" href="./">commitfolk</a>
+  <nav><button id="lang" type="button" lang="ja">日本語</button><a href="https://github.com/adabana-saki/commitfolk" data-t="star">Star on GitHub</a></nav>
+</header>
+<main>
+  <h1 data-t="h1">Your year of commits, made by hand</h1>
+  <p class="lead" data-t="lead">Type your GitHub name. Your contribution graph comes back knitted, tiled, stitched and woven.</p>
+  <form id="ask">
+    <label><span data-t="label">GitHub name</span><span class="field"><i aria-hidden="true">github.com/</i><input id="user" name="user" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="39" placeholder="octocat" required></span></label>
+    <button type="submit" data-t="go">Make mine</button>
+  </form>
+  <p id="note" role="status"></p>
+
+  <section class="stage" aria-live="polite">
+    <img id="graph" src="gallery/world-graph.svg" width="1000" height="292" alt="A sample year shared between nine crafts">
+    <p id="about"></p>
+  </section>
+
+  <section id="use" hidden>
+    <h2 data-t="put">Put it on your profile</h2>
+    <ol>
+      <li><div><b data-t="s1">Add the workflow</b><p id="s1t"></p></div><a id="add" class="btn" target="_blank" rel="noopener" data-t="s1b">Open it on GitHub, filled in</a></li>
+      <li><div><b data-t="s2">Paste this into your README</b><pre id="code"></pre></div><button id="copy" class="btn" type="button" data-t="copy">Copy</button></li>
+    </ol>
+    <p class="row"><button id="share" class="btn quiet" type="button" data-t="share">Copy a link to this page</button><a id="save" class="btn quiet" download data-t="save">Save the picture</a></p>
+  </section>
+
+  <h2 data-t="pick">Pick a craft</h2>
+  <div id="crafts"></div>
+</main>
+<footer>
+  <p data-t="foot">Your name is sent only to github-contributions-api.jogruber.de, a public service that reads public contribution counts. The pictures are drawn in your browser.</p>
+</footer>
+<script type="module" src="site/app.mjs"></script>
+</body>
+</html>

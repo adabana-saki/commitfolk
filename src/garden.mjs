@@ -1,10 +1,7 @@
 // Hanafuda: a year of contributions grown as a field of flowers. Each month has the plant it has on the cards.
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { loadJson } from './lib.mjs';
 
-const HERE = dirname(fileURLToPath(import.meta.url));
-const GLYPHS = JSON.parse(readFileSync(join(HERE, 'glyphs-ja.json'), 'utf8'));
+const GLYPHS = await loadJson('glyphs-ja.json');
 
 const W = 1000, HGT = 400, GROUND = 338, LEFT = 46, RIGHT = 46;
 

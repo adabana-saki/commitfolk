@@ -1,0 +1,19 @@
+name: Suggest a craft
+description: Tell us about a craft you know. No code needed
+title: "Craft: "
+labels: ["enhancement", "help wanted"]
+body:
+  - type: input
+    id: name
+    attributes: { label: What is it called, and where is it from?, placeholder: "Batik, Central Java" }
+    validations: { required: true }
+  - type: textarea
+    id: days
+    attributes: { label: What would a day with no commits look like? And a very busy one?, description: "One day is one small square." }
+    validations: { required: true }
+  - type: textarea
+    id: care
+    attributes: { label: Is there anything we should not use?, description: "Designs that belong to a family, clan or community, or that have a sacred meaning." }
+  - type: textarea
+    id: links
+    attributes: { label: Links or photos of real pieces }

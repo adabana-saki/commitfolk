@@ -1,7 +1,7 @@
 // Draws the pictures shown in the README from an invented year.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { rng } from '../src/lib.mjs';
-import { kit, plan } from '../src/cli.mjs';
+import { kit, plan } from '../src/kit.mjs';
 
 export function sampleYear(seed = 'commitfolk', end = '2026-12-27') {
   const r = rng(seed), last = Date.parse(end + 'T00:00:00Z');

@@ -1,9 +1,11 @@
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-export const HERE = dirname(fileURLToPath(import.meta.url));
-const GLYPHS = JSON.parse(readFileSync(join(HERE, 'glyphs.json'), 'utf8'));
+/** Reads a file next to this one, in Node or in a browser. */
+export async function loadJson(name) {
+  const url = new URL(name, import.meta.url);
+  if (url.protocol !== 'file:') return (await fetch(url)).json();
+  const { readFile } = await import('node:fs/promises');
+  return JSON.parse(await readFile(url, 'utf8'));
+}
+const GLYPHS = await loadJson('glyphs.json');
 
 /** One day is a 17 x 17 square. Every craft draws inside that square. */
 export const S = 17;
