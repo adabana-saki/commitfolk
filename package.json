@@ -1,0 +1,11 @@
+{
+  "name": "commitfolk",
+  "version": "1.0.0",
+  "description": "Your GitHub contribution graph, knitted, tiled, stitched and woven in craft traditions from around the world",
+  "type": "module",
+  "bin": { "commitfolk": "src/cli.mjs" },
+  "scripts": { "test": "node --test test/*.test.mjs", "gallery": "node scripts/gallery.mjs" },
+  "engines": { "node": ">=20" },
+  "keywords": ["github-profile", "contribution-graph", "svg", "folk-art", "github-action"],
+  "license": "MIT"
+}

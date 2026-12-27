@@ -1,0 +1,56 @@
+name: commitfolk
+description: Your contribution graph, knitted, tiled, stitched and woven in craft traditions from around the world
+author: adabana-saki
+branding:
+  icon: scissors
+  color: red
+inputs:
+  craft:
+    description: 'One craft, several separated by commas, "world" (nine at once), "daily" (a new one every day) or "all"'
+    default: world
+  user:
+    description: GitHub login to draw
+    default: ${{ github.repository_owner }}
+  name:
+    description: Text for the header (letters, digits, - _ .). Defaults to the login
+    default: ''
+  title:
+    description: 'Words above the graph. {count}, {made}, {place} and {craft} are filled in'
+    default: ''
+  mend:
+    description: 'Mark comebacks after a long rest with a gold seam ("true" or "false")'
+    default: 'true'
+  branch:
+    description: Branch the pictures are pushed to. It holds only the pictures and is replaced on every run. Leave empty to keep the files in the job
+    default: commitfolk
+  out:
+    description: Folder the pictures are written to inside the job
+    default: commitfolk-dist
+  token:
+    description: Token used to read the contributions and push the branch
+    default: ${{ github.token }}
+runs:
+  using: composite
+  steps:
+    - name: Make the pictures
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ inputs.token }}
+        COMMITFOLK_CRAFT: ${{ inputs.craft }}
+        COMMITFOLK_USER: ${{ inputs.user }}
+        COMMITFOLK_NAME: ${{ inputs.name }}
+        COMMITFOLK_TITLE: ${{ inputs.title }}
+        COMMITFOLK_MEND: ${{ inputs.mend }}
+        COMMITFOLK_OUT: ${{ inputs.out }}
+        ACTION_DIR: ${{ github.action_path }}
+      run: node "$ACTION_DIR/src/cli.mjs"
+    - name: Push them to their own branch
+      if: inputs.branch != ''
+      shell: bash
+      env:
+        TOKEN: ${{ inputs.token }}
+        BRANCH: ${{ inputs.branch }}
+        OUT: ${{ inputs.out }}
+        DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        ACTION_DIR: ${{ github.action_path }}
+      run: bash "$ACTION_DIR/scripts/publish.sh"

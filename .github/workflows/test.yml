@@ -1,0 +1,19 @@
+name: test
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm test
+      - run: npm run gallery && git diff --exit-code --stat gallery
+      - name: The action draws real contributions
+        uses: ./
+        with:
+          craft: world,daily
+          branch: ''
+      - run: ls -l commitfolk-dist
